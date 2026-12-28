@@ -15,7 +15,7 @@
 
 ## Publicar una versión
 
-1. Cambia `APP_VERSION` en `core/app_info.py` (por ejemplo, a `0.1.2` para la siguiente versión).
+1. Cambia `APP_VERSION` en `core/app_info.py` (por ejemplo, a `0.1.3` para la siguiente versión).
 2. Confirma y sube los cambios al repositorio.
 3. Crea y sube una etiqueta que coincida exactamente, con prefijo `v`:
 

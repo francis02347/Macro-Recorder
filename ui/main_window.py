@@ -193,7 +193,14 @@ class MainWindow(QMainWindow):
         self._refresh_table()
         self._update_state_ui()
         self._append_log(f"Ready. Hotkeys: {self._hotkey_summary()}.")
-        QTimer.singleShot(5000, lambda: self._check_for_updates(silent=True))
+        self._update_check_timer = QTimer(self)
+        self._update_check_timer.setSingleShot(True)
+        self._update_check_timer.setInterval(5000)
+        self._update_check_timer.timeout.connect(
+            lambda: self._check_for_updates(silent=True)
+        )
+        if os.environ.get("MACRO_RECORDER_DISABLE_UPDATE_CHECK") != "1":
+            self._update_check_timer.start()
 
     # ------------------------------------------------------------------ UI setup
 
@@ -1977,6 +1984,7 @@ class MainWindow(QMainWindow):
             )
 
     def closeEvent(self, event) -> None:
+        self._update_check_timer.stop()
         if self._update_thread is not None and self._update_thread.isRunning():
             self._update_thread.wait(6000)
         self.stop_all()
